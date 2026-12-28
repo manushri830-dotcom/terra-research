@@ -8,8 +8,9 @@ and adds descriptive geographic context. It does **not** identify or confirm wha
 |---|---|---|
 | 1 | Ingest + cleaning (`ingest.py`) | verified on real data (260,303 rows) |
 | 2 | Persistence + adjacent-cell clustering (`persistence.py`) | verified: 716 persistent cells -> 314 clusters |
-| 3 | Exploratory FIRMS type-2 overlap (`compare.py`) | verified; descriptive only |
+| 3 | Exploratory FIRMS type-2 overlap (`compare.py`) | verified; descriptive only. Very small p-values are reported as log10 p (they underflow to 0.0 as plain floats). |
 | 4 | OSM context enrichment (`osm_client.py`, `osm_context.py`, `osm_verify.py`) | completed and verified: all 314 clusters have definitive OSM query results; 306 original successes and 8 recovered after HTTP 502 failures. Geographic context is descriptive, not source confirmation. |
+| A | Validated cluster/OSM join and descriptive profile (`analysis.py`, `cluster_profile.py`) | added after the project audit; see below |
 | 5-7 | API, dashboard, ML | not built |
 
 Stage 4 completed on 25 October 2026. The verifier reported VALID AND COMPLETE for all 314 clusters. OSM results reflect the time of querying and may be incomplete.
@@ -26,6 +27,18 @@ Stage 4 completed on 25 October 2026. The verifier reported VALID AND COMPLETE f
 * `ok_no_features` = query succeeded, nothing matched. `failed` = query did not succeed, context
   unknown. These must never be merged.
 * No external ground truth (e.g. a verified facility inventory) is used anywhere.
+* `cluster_id` (TC-00001, ...) is a **rank label**, not a stable identifier: re-running with other
+  parameters can give the same label to a different place. `terra.analysis` therefore only joins
+  clusters to OSM context after checking coordinates, cell counts and the recomputed query hash.
+* Persistence is reported separately from OSM context. There is **no combined or weighted score and
+  no ranking**: the two quantities are unrelated, and a single score would imply a prediction about
+  heat sources that this data cannot support (a former exploratory score was withdrawn for this reason).
+* OSM distances are measured to a single centre point of each element, not to its geometry, so they
+  can exceed the search radius. They are kept for transparency only and must not be used as results.
+* The OSM tag set is under review (it includes e.g. solar/wind generators; it excludes quarries,
+  landfills and `building=industrial`). `industrial_tagged_in_radius` is not a source classification.
+* In this dataset 89% of detections inside persistent cells are night-time, so "persistent" mostly
+  means "persistently detected at night". There is no denominator of observation opportunities.
 
 ## Run (PowerShell, from the project folder)
 ```powershell
@@ -34,13 +47,22 @@ python -m venv .venv
 # place the FIRMS CSV at data\raw\fire_archive_J1V-C2_810603.csv
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe -m terra.pipeline                       # Stages 1-3
-.\.venv\Scripts\python.exe -m unittest discover -s tests           # expect: Ran 61 tests ... OK
+.\.venv\Scripts\python.exe -m unittest discover -s tests           # expect: Ran 131 tests ... OK
 
 # Stage 4 (public Overpass API; be polite)
 .\.venv\Scripts\python.exe -m terra.osm_context --dry-run
 .\.venv\Scripts\python.exe -m terra.osm_context --contact "you@example.com"   # resumable
 .\.venv\Scripts\python.exe -m terra.osm_verify                     # exit 0 = valid and complete
+
+# Stage A: validated join + descriptive profile (read the OSM outputs, change nothing upstream)
+.\.venv\Scripts\python.exe -m terra.analysis                          # -> data\processed\cluster_features.csv
+.\.venv\Scripts\python.exe -m terra.cluster_profile                   # -> data\processed\cluster_profile.csv
+.\.venv\Scripts\python.exe -m terra.compare                           # recompute reports\type2_overlap.json only
 ```
+Both Stage A tools stop with an error if the OSM file does not match the clusters, or if any cluster's
+OSM context is unknown. Add `--allow-incomplete` to keep such clusters explicitly flagged `unknown`
+(they are never dropped and never filled with zeros).
+
 Re-running `terra.osm_context` resumes: finished clusters are skipped, failed ones are retried.
 Do not change `--radius-m` mid-way: it changes every query and invalidates earlier results.
 
@@ -48,3 +70,6 @@ Do not change `--radius-m` mid-way: it changes every query and invalidates earli
 Stages 1-3: `data/processed/persistent_clusters.csv`, `reports/type2_overlap.json`, `reports/run_manifest.json`, ...
 Stage 4 (separate files; Stage 1-3 outputs are never modified): `data/cache/osm/`, `data/interim/osm_progress.jsonl`,
 `data/processed/osm_context.csv`, `reports/osm_failures.csv`, `reports/osm_enrichment_summary.json`.
+Stage A: `data/processed/cluster_features.csv` (validated join), `data/processed/cluster_profile.csv`
+(persistence class + OSM presence flags, ordered by active days for presentation only) and
+`reports/cluster_profile_summary.json`. Each context flag is `present`, `none_found` or `unknown`.

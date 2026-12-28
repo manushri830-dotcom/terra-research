@@ -1,0 +1,98 @@
+{
+  "generated_utc": "2026-12-28T13:35:53Z",
+  "terra_version": "0.1.0",
+  "n_clusters": 314,
+  "method": "Descriptive profile. Persistence and OpenStreetMap context are reported as separate dimensions. No weights, combined scores or rankings are computed. Row order (active_days descending) is for presentation only.",
+  "inputs_sha256": {
+    "persistent_clusters.csv": "d2fd2fa5e87e32e842920477cec74c0eebca55fdecaa4eceb4e393559444c609",
+    "osm_context.csv": "edc93751ec2a311fd1c4effe7d78d9d4fae85c8b72ff7356667c7e6b3a8e1066"
+  },
+  "join_check": {
+    "n_matched": 314,
+    "missing_osm_ids": [],
+    "orphan_osm_ids": [],
+    "max_abs_latitude_diff_deg": 0.0,
+    "max_abs_longitude_diff_deg": 0.0,
+    "n_cells_mismatches": 0,
+    "query_hash_checked": 314,
+    "query_hash_mismatches": 0,
+    "warnings": []
+  },
+  "persistence_classes": {
+    "below_threshold": 0,
+    "10-29": 138,
+    "30-59": 86,
+    "60+": 90
+  },
+  "osm_status_counts": {
+    "ok_features": 314
+  },
+  "osm_context_unknown": 0,
+  "industrial_tagged_in_radius": {
+    "present": 201,
+    "none_found": 113,
+    "unknown": 0
+  },
+  "road_in_radius": {
+    "present": 295,
+    "none_found": 19,
+    "unknown": 0
+  },
+  "persistence_class_by_industrial_tagged": {
+    "below_threshold": {
+      "present": 0,
+      "none_found": 0,
+      "unknown": 0
+    },
+    "10-29": {
+      "present": 87,
+      "none_found": 51,
+      "unknown": 0
+    },
+    "30-59": {
+      "present": 57,
+      "none_found": 29,
+      "unknown": 0
+    },
+    "60+": {
+      "present": 57,
+      "none_found": 33,
+      "unknown": 0
+    }
+  },
+  "persistence_class_by_road": {
+    "below_threshold": {
+      "present": 0,
+      "none_found": 0,
+      "unknown": 0
+    },
+    "10-29": {
+      "present": 133,
+      "none_found": 5,
+      "unknown": 0
+    },
+    "30-59": {
+      "present": 82,
+      "none_found": 4,
+      "unknown": 0
+    },
+    "60+": {
+      "present": 80,
+      "none_found": 10,
+      "unknown": 0
+    }
+  },
+  "osm_radius_m": [
+    1000
+  ],
+  "osm_distance_basis": "element_centre_point",
+  "limitations": [
+    "'industrial_tagged_in_radius' means an OpenStreetMap element with one of the tags listed in osm_context.py was found within the search radius. That tag set is under review: it includes e.g. solar and wind generators and excludes quarries, landfills and building=industrial. It is not a classification of heat sources.",
+    "Distances are measured to a single centre point of each OpenStreetMap element, not to its geometry, and can exceed the search radius. They are retained for transparency only (osm_distance_basis = element_centre_point) and are not used in any derived quantity.",
+    "OpenStreetMap completeness varies by region. 'none_found' means no matching element is tagged in OpenStreetMap within the radius, not that nothing exists there.",
+    "'unknown' means the OpenStreetMap query failed, was not attempted, or has no record. It is never the same as 'none_found'.",
+    "Some clusters extend beyond the search radius around their centroid, so the context may not cover the whole cluster.",
+    "Persistence counts distinct UTC dates with at least one detection; there is no denominator of observation opportunities (cloud cover, overpass geometry) and it mostly reflects night-time detections.",
+    "No statement is made about what causes any thermal anomaly."
+  ]
+}
