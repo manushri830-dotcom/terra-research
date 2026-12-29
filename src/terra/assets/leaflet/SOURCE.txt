@@ -1,0 +1,4 @@
+Leaflet 1.9.4 (BSD-2-Clause), https://leafletjs.com
+Files leaflet.js and leaflet.css are copied unmodified from dist/ of the npm package leaflet@1.9.4.
+npm tarball integrity (sha512, matches the registry): sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA==
+They are bundled so that the generated map works without a CDN and the exact version is auditable.
