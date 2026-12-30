@@ -1,0 +1,12 @@
+{
+  "seed": 2026,
+  "per_class": 12,
+  "classes": [
+    "60+",
+    "30-59",
+    "10-29"
+  ],
+  "n_sampled": 36,
+  "terra_version": "0.1.0",
+  "persistent_clusters_sha256": "d2fd2fa5e87e32e842920477cec74c0eebca55fdecaa4eceb4e393559444c609"
+}

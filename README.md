@@ -12,6 +12,7 @@ and adds descriptive geographic context. It does **not** identify or confirm wha
 | 4 | OSM context enrichment (`osm_client.py`, `osm_context.py`, `osm_verify.py`) | completed and verified: all 314 clusters have definitive OSM query results; 306 original successes and 8 recovered after HTTP 502 failures. Geographic context is descriptive, not source confirmation. |
 | A | Validated cluster/OSM join and descriptive profile (`analysis.py`, `cluster_profile.py`) | added after the project audit; see below |
 | B | Interactive map (`map_view.py`) | added: one self-contained HTML file; same validated join as Stage A |
+| L | Blind visual labelling sheet and small-sample check (`labelling.py`) | added; labelling itself is manual |
 | 6-7 | API, ML | not built |
 
 Stage 4 completed on 25 October 2026. The verifier reported VALID AND COMPLETE for all 314 clusters. OSM results reflect the time of querying and may be incomplete.
@@ -48,7 +49,7 @@ python -m venv .venv
 # place the FIRMS CSV at data\raw\fire_archive_J1V-C2_810603.csv
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe -m terra.pipeline                       # Stages 1-3
-.\.venv\Scripts\python.exe -m unittest discover -s tests           # expect: Ran 156 tests ... OK
+.\.venv\Scripts\python.exe -m unittest discover -s tests           # expect: Ran 191 tests ... OK
 
 # Stage 4 (public Overpass API; be polite)
 .\.venv\Scripts\python.exe -m terra.osm_context --dry-run
@@ -62,6 +63,10 @@ $env:PYTHONPATH = "src"
 
 # Stage B: interactive map (open the resulting file in a web browser; background tiles need internet)
 .\.venv\Scripts\python.exe -m terra.map_view                          # -> reports\terra_map.html
+
+# Blind visual labelling (manual step in between; read labelling\PROTOCOL.md first)
+.\.venv\Scripts\python.exe -m terra.labelling draw                    # -> labelling\labelling_sheet.csv (refuses to overwrite)
+.\.venv\Scripts\python.exe -m terra.labelling evaluate                # after labelling -> reports\labelling_summary.json
 ```
 Both Stage A tools stop with an error if the OSM file does not match the clusters, or if any cluster's
 OSM context is unknown. Add `--allow-incomplete` to keep such clusters explicitly flagged `unknown`
@@ -87,3 +92,11 @@ refuses mismatched OSM data. It shows **no score, no ranking and no distances**,
 about what causes a detection. Leaflet 1.9.4 (BSD-2-Clause) is bundled in `src/terra/assets/leaflet/`
 (unmodified; npm integrity hash recorded in `SOURCE.txt`). Map tiles are loaded from OpenStreetMap
 (&copy; OpenStreetMap contributors) and need an internet connection.
+
+## Blind visual check of the OpenStreetMap flags (`labelling/`)
+36 clusters (12 per persistence class) are drawn reproducibly (seed 2026, ranked by a hash of cluster
+geometry, not by the rank-based `cluster_id`). The sheet shows only coordinates and imagery links, so the
+labeller does not see persistence or OpenStreetMap flags. After labelling, `terra.labelling evaluate` reports
+counts with 95% Wilson intervals, including the base rate of the OpenStreetMap flag. This is visual
+interpretation by one labeller with unknown imagery dates and a small sample: it is a sanity check of the
+flags, **not ground truth and not a validation of any source attribution**.
