@@ -1,0 +1,146 @@
+{
+  "terra_version": "0.1.0",
+  "n_in_sheet": 36,
+  "n_labelled": 36,
+  "n_unlabelled": 0,
+  "n_rows_noted_seen_before": 0,
+  "sample_check": "sheet matches a fresh draw (seed 2026, 12 per class)",
+  "category_counts": {
+    "industrial_looking": 19,
+    "mining_quarry": 3,
+    "waste_landfill": 0,
+    "farmland_vegetation": 7,
+    "built_up_residential": 2,
+    "water_other": 5,
+    "cannot_tell": 0
+  },
+  "category_counts_by_persistence_class": {
+    "60+": {
+      "industrial_looking": 6,
+      "mining_quarry": 2,
+      "waste_landfill": 0,
+      "farmland_vegetation": 2,
+      "built_up_residential": 1,
+      "water_other": 1,
+      "cannot_tell": 0
+    },
+    "30-59": {
+      "industrial_looking": 7,
+      "mining_quarry": 1,
+      "waste_landfill": 0,
+      "farmland_vegetation": 1,
+      "built_up_residential": 0,
+      "water_other": 3,
+      "cannot_tell": 0
+    },
+    "10-29": {
+      "industrial_looking": 6,
+      "mining_quarry": 0,
+      "waste_landfill": 0,
+      "farmland_vegetation": 4,
+      "built_up_residential": 1,
+      "water_other": 1,
+      "cannot_tell": 0
+    }
+  },
+  "category_by_industrial_type_osm_flag": {
+    "industrial_looking": {
+      "present": 17,
+      "none_found": 2,
+      "unknown": 0
+    },
+    "mining_quarry": {
+      "present": 1,
+      "none_found": 2,
+      "unknown": 0
+    },
+    "waste_landfill": {
+      "present": 0,
+      "none_found": 0,
+      "unknown": 0
+    },
+    "farmland_vegetation": {
+      "present": 4,
+      "none_found": 3,
+      "unknown": 0
+    },
+    "built_up_residential": {
+      "present": 1,
+      "none_found": 1,
+      "unknown": 0
+    },
+    "water_other": {
+      "present": 2,
+      "none_found": 3,
+      "unknown": 0
+    },
+    "cannot_tell": {
+      "present": 0,
+      "none_found": 0,
+      "unknown": 0
+    }
+  },
+  "comparison": {
+    "question": "share of labelled clusters with an industrial-type OSM tag in the search radius",
+    "all_labelled_clusters_base_rate": {
+      "x": 25,
+      "n": 36,
+      "proportion": 0.6944444444444444,
+      "wilson95": [
+        0.5314372701821003,
+        0.819955484830002
+      ]
+    },
+    "industrial_looking": {
+      "x": 17,
+      "n": 19,
+      "proportion": 0.8947368421052632,
+      "wilson95": [
+        0.6860591708809097,
+        0.9706414399668032
+      ]
+    },
+    "other_visible_categories_excluding_cannot_tell": {
+      "x": 8,
+      "n": 17,
+      "proportion": 0.47058823529411764,
+      "wilson95": [
+        0.2616510631137911,
+        0.6903676508497769
+      ]
+    },
+    "industrial_looking_confidence_2_or_3": {
+      "x": 17,
+      "n": 19,
+      "proportion": 0.8947368421052632,
+      "wilson95": [
+        0.6860591708809097,
+        0.9706414399668032
+      ]
+    },
+    "other_categories_confidence_2_or_3": {
+      "x": 7,
+      "n": 16,
+      "proportion": 0.4375,
+      "wilson95": [
+        0.23098652281405668,
+        0.6682144375606189
+      ]
+    },
+    "clusters_with_unknown_osm_context_excluded": 0
+  },
+  "confidence_counts": {
+    "1": 1,
+    "2": 15,
+    "3": 20
+  },
+  "limitations": [
+    "Visual interpretation by a single labeller; not ground truth and not independently reviewed.",
+    "Imagery dates vary and are generally not the January-March detection window.",
+    "The labeller had seen the interactive map before; rows noted 'seen before' are counted in the result.",
+    "The sample is stratified with equal allocation per persistence class, so pooled proportions do not estimate shares among all clusters.",
+    "Samples are small, so the 95% Wilson intervals are wide.",
+    "A visible land-cover category does not identify what causes a thermal detection.",
+    "OpenStreetMap flags describe what is mapped, not what exists or what causes a detection."
+  ]
+}
